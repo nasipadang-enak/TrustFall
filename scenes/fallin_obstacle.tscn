@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://v33lxkstovhx"]
+
+[ext_resource type="Script" uid="uid://y2hv46cr0bx5" path="res://scripts/fallin_obstacle.gd" id="1_0m4ip"]
+[ext_resource type="Texture2D" uid="uid://bp2texj3w10kf" path="res://assets/tileset.png" id="1_he0yv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvqkm"]
+size = Vector2(32, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_he0yv"]
+size = Vector2(32, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0m4ip"]
+size = Vector2(32, 155)
+
+[node name="FallinObstacle" type="AnimatableBody2D"]
+sync_to_physics = false
+script = ExtResource("1_0m4ip")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_dvqkm")
+debug_color = Color(0.44218075, 0.5986652, 3.85046e-07, 0.41960785)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -16.0
+offset_top = -8.0
+offset_right = 16.0
+offset_bottom = 16.0
+color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 11.25)
+scale = Vector2(1, 0.7151899)
+texture = ExtResource("1_he0yv")
+region_enabled = true
+region_rect = Rect2(31.943142, 16.796, 32.01044, 79.22573)
+
+[node name="HitBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, 27)
+shape = SubResource("RectangleShape2D_he0yv")
+
+[node name="PlayerDetect" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetect"]
+position = Vector2(0, 60.5)
+shape = SubResource("RectangleShape2D_0m4ip")
+debug_color = Color(0.93585855, 1.857847e-05, 0.6367343, 0.41960785)
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]
+[connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]

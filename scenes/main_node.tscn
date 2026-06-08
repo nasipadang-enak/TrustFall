@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://cauq7atrl5i62"]
+
+[ext_resource type="PackedScene" uid="uid://v13mbr7jwgm5" path="res://scenes/character_body_2d.tscn" id="2_5wdvg"]
+[ext_resource type="PackedScene" uid="uid://t0esrv5ygwbo" path="res://scenes/level_1.tscn" id="3_7exka"]
+[ext_resource type="Script" uid="uid://co3f4gof5h0sv" path="res://scripts/camera_2d.gd" id="3_t1rhp"]
+[ext_resource type="PackedScene" uid="uid://cqd7p1a2d1cgb" path="res://scenes/area_pintu.tscn" id="4_7exka"]
+[ext_resource type="PackedScene" uid="uid://v33lxkstovhx" path="res://scenes/fallin_obstacle.tscn" id="5_32378"]
+[ext_resource type="PackedScene" uid="uid://b1nub278k7jeg" path="res://scenes/obstacle_pohon.tscn" id="6_brsxu"]
+[ext_resource type="PackedScene" uid="uid://b03pvshlc2lip" path="res://fallen_tree.tscn" id="7_p3mmm"]
+
+[node name="NodeLevel1" type="Node2D"]
+
+[node name="Area2D" parent="." instance=ExtResource("4_7exka")]
+position = Vector2(941, 376)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+limit_top = 150
+limit_bottom = 470
+limit_smoothed = true
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+rotation_smoothing_enabled = true
+rotation_smoothing_speed = 8.0
+script = ExtResource("3_t1rhp")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("2_5wdvg")]
+position = Vector2(218, 298)
+kecepatan_jalan = 150.0
+
+[node name="Level1" parent="." instance=ExtResource("3_7exka")]
+
+[node name="FallinObstacle" parent="." instance=ExtResource("5_32378")]
+position = Vector2(728, 249)
+
+[node name="Pohon" type="Node2D" parent="."]
+
+[node name="ObstaclePohon" parent="Pohon" instance=ExtResource("6_brsxu")]
+position = Vector2(479, 363)
+
+[node name="FallenTree" parent="Pohon" instance=ExtResource("7_p3mmm")]
+position = Vector2(316, 334)

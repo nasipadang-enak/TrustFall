@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://b03pvshlc2lip"]
+
+[ext_resource type="Script" uid="uid://bjdxf6nndeif3" path="res://scripts/fallen_tree.gd" id="1_0xxqs"]
+[ext_resource type="Texture2D" uid="uid://baemb1acxfodk" path="res://assets/PohonPinusl.png" id="1_lf7pu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0xxqs"]
+radius = 14.0
+height = 82.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xxqs"]
+size = Vector2(89, 112)
+
+[node name="FallenTree" type="RigidBody2D"]
+script = ExtResource("1_0xxqs")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_lf7pu")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(26, -14, 14, -14, 29, 6, 17, 6, 36, 27, 4, 27, 4, 54, 0, 58, -4, 54, -4, 27, -2, -51)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-15, -12)
+shape = SubResource("CapsuleShape2D_0xxqs")
+
+[node name="DeteksiPemain" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeteksiPemain"]
+position = Vector2(-47, 0)
+shape = SubResource("RectangleShape2D_0xxqs")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="DeteksiPemain" to="." method="_on_deteksi_pemain_body_entered"]
+[connection signal="body_exited" from="DeteksiPemain" to="." method="_on_deteksi_pemain_body_exited"]
