@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cohq7kao4ihmw"]
+
+[ext_resource type="Script" uid="uid://d1iyq1u01oaqi" path="res://scripts/jebakan_spike_atas.gd" id="1_dxr5l"]
+[ext_resource type="Texture2D" uid="uid://20ov10ellv7q" path="res://assets/TRAP.png" id="1_osfr8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxr5l"]
+size = Vector2(27, 5.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jrybk"]
+size = Vector2(32, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_osfr8"]
+size = Vector2(32, 11)
+
+[node name="JebakanSpikeAtas" type="StaticBody2D"]
+script = ExtResource("1_dxr5l")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_osfr8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_dxr5l")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_jrybk")
+debug_color = Color(0.7651283, 0.44914597, 7.70092e-07, 0.41960785)
+
+[node name="PlayerDetect" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetect"]
+position = Vector2(0, -5.5)
+shape = SubResource("RectangleShape2D_osfr8")
+debug_color = Color(0.48019123, 0.5860967, 0.12307338, 0.41960785)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="PlayerDetect" to="." method="_on_player_detect_body_entered"]

@@ -12,10 +12,8 @@ func _on_player_detect_body_entered(body: Node2D) -> void:
 		aktif = true
 		print("Karakter Mati")
 
-func _on_player_detect_body_exited(body: Node2D) -> void:
-	pass  # tidak perlu reset, biar terus jatuh
 
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		body.queue_free()
+		body.reloadLevel()
 		print(body.name, " Terkena Hit")

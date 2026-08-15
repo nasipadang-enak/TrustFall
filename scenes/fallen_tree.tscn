@@ -8,7 +8,7 @@ radius = 14.0
 height = 82.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xxqs"]
-size = Vector2(89, 112)
+size = Vector2(89, 71)
 
 [node name="FallenTree" type="RigidBody2D"]
 script = ExtResource("1_0xxqs")
@@ -29,7 +29,7 @@ shape = SubResource("CapsuleShape2D_0xxqs")
 [node name="DeteksiPemain" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeteksiPemain"]
-position = Vector2(-47, 0)
+position = Vector2(-47, 20.5)
 shape = SubResource("RectangleShape2D_0xxqs")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

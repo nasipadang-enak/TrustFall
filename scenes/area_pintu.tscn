@@ -42,7 +42,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t8d0q"]
 size = Vector2(22, 30)
 
-[node name="Area2D" type="Area2D"]
+[node name="pintu" type="Area2D"]
 script = ExtResource("1_ulvqd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

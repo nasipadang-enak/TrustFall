@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cauq7atrl5i62"]
+[gd_scene load_steps=12 format=3 uid="uid://cauq7atrl5i62"]
 
 [ext_resource type="PackedScene" uid="uid://v13mbr7jwgm5" path="res://scenes/character_body_2d.tscn" id="2_5wdvg"]
 [ext_resource type="PackedScene" uid="uid://t0esrv5ygwbo" path="res://scenes/level_1.tscn" id="3_7exka"]
@@ -6,16 +6,20 @@
 [ext_resource type="PackedScene" uid="uid://cqd7p1a2d1cgb" path="res://scenes/area_pintu.tscn" id="4_7exka"]
 [ext_resource type="PackedScene" uid="uid://v33lxkstovhx" path="res://scenes/fallin_obstacle.tscn" id="5_32378"]
 [ext_resource type="PackedScene" uid="uid://b1nub278k7jeg" path="res://scenes/obstacle_pohon.tscn" id="6_brsxu"]
-[ext_resource type="PackedScene" uid="uid://b03pvshlc2lip" path="res://fallen_tree.tscn" id="7_p3mmm"]
+[ext_resource type="PackedScene" uid="uid://b03pvshlc2lip" path="res://scenes/fallen_tree.tscn" id="7_p3mmm"]
+[ext_resource type="PackedScene" uid="uid://cawwmtga47l3s" path="res://scenes/jembatan_obstacle.tscn" id="9_81nw7"]
+[ext_resource type="PackedScene" uid="uid://b1iu36lefovk0" path="res://scenes/jembatan_penyelamat.tscn" id="10_63mur"]
+[ext_resource type="PackedScene" uid="uid://cohq7kao4ihmw" path="res://scenes/jebakan_spike_atas.tscn" id="11_dqosy"]
+[ext_resource type="PackedScene" uid="uid://1c2m26scvqcb" path="res://scenes/panah_obstacle.tscn" id="11_xd815"]
 
 [node name="NodeLevel1" type="Node2D"]
 
-[node name="Area2D" parent="." instance=ExtResource("4_7exka")]
-position = Vector2(941, 376)
+[node name="pintu" parent="." instance=ExtResource("4_7exka")]
+position = Vector2(2091, 376)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(3, 3)
-limit_top = 150
+zoom = Vector2(5, 5)
+limit_top = 123
 limit_bottom = 470
 limit_smoothed = true
 position_smoothing_enabled = true
@@ -25,8 +29,9 @@ rotation_smoothing_speed = 8.0
 script = ExtResource("3_t1rhp")
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_5wdvg")]
-position = Vector2(218, 298)
+position = Vector2(311, 336)
 kecepatan_jalan = 150.0
+velocity_loncat = 300.0
 
 [node name="Level1" parent="." instance=ExtResource("3_7exka")]
 
@@ -35,8 +40,26 @@ position = Vector2(728, 249)
 
 [node name="Pohon" type="Node2D" parent="."]
 
-[node name="ObstaclePohon" parent="Pohon" instance=ExtResource("6_brsxu")]
-position = Vector2(479, 363)
+[node name="bgPohon" parent="Pohon" instance=ExtResource("6_brsxu")]
+position = Vector2(1289, 365)
 
 [node name="FallenTree" parent="Pohon" instance=ExtResource("7_p3mmm")]
-position = Vector2(316, 334)
+position = Vector2(1134, 334)
+
+[node name="Jembatan" type="Node2D" parent="."]
+
+[node name="JembatanObstacle" parent="Jembatan" instance=ExtResource("9_81nw7")]
+position = Vector2(1811, 377)
+
+[node name="JembatanPenyelamat" parent="Jembatan" instance=ExtResource("10_63mur")]
+position = Vector2(1858, 307)
+
+[node name="SpikeObstacle" type="Node2D" parent="."]
+
+[node name="JebakanSpikeAtas" parent="SpikeObstacle" instance=ExtResource("11_dqosy")]
+position = Vector2(920, 249)
+
+[node name="ArrowObstacle" type="Node2D" parent="."]
+
+[node name="PanahObstacle" parent="ArrowObstacle" instance=ExtResource("11_xd815")]
+position = Vector2(2073, 380)

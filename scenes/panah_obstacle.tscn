@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://1c2m26scvqcb"]
+
+[ext_resource type="Texture2D" uid="uid://cf1svl5wdob0h" path="res://assets/Panah.png" id="1_hjmv5"]
+[ext_resource type="Script" uid="uid://cx6ec8m3n8c4g" path="res://scripts/panah_obstacle.gd" id="1_rv2bo"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_hjmv5"]
+a = Vector2(12, 0)
+b = Vector2(-11, 0)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_rv2bo"]
+a = Vector2(13, 0)
+b = Vector2(-13, 0)
+
+[node name="PanahObstacle" type="AnimatableBody2D"]
+script = ExtResource("1_rv2bo")
+
+[node name="panahSprite" type="Sprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_hjmv5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("SegmentShape2D_hjmv5")
+debug_color = Color(0, 0.6018262, 0.6913554, 0.41960785)
+
+[node name="HitboxArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea"]
+shape = SubResource("SegmentShape2D_rv2bo")
+debug_color = Color(0.7138029, 0.4842112, 0, 0.41960785)
+
+[connection signal="body_entered" from="HitboxArea" to="." method="_on_hitbox_area_body_entered"]

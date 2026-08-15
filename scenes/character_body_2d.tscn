@@ -156,6 +156,7 @@ size = Vector2(11, 21)
 z_index = 2
 script = ExtResource("1_4vejd")
 kecepatan_jalan = 1500.0
+velocity_loncat = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_g2brh")

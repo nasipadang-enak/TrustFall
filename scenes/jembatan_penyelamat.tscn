@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://b1iu36lefovk0"]
+
+[ext_resource type="Script" uid="uid://bdfr8eecix1e4" path="res://scripts/jembatan_penyelamat.gd" id="1_o8gcu"]
+[ext_resource type="Texture2D" uid="uid://cjq0f7dlpp3kg" path="res://assets/PIJAKAN panjang.png" id="2_ty015"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7o7hs"]
+size = Vector2(42, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c7emj"]
+size = Vector2(44, 13)
+
+[node name="JembatanPenyelamat" type="StaticBody2D"]
+script = ExtResource("1_o8gcu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ty015")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_7o7hs")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_c7emj")
+debug_color = Color(0.9661731, 1.540184e-06, 0.48513335, 0.41960785)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
